@@ -17,6 +17,7 @@ private Point _dragStartPosition;
 private bool _isDragging;
 
 Конструктор MainWindow()
+
 public MainWindow()
 {
     InitializeComponent();
