@@ -3,11 +3,14 @@ Welcome to the NewUmlReposit wiki!
 Документация по MainWindow.xaml.cs
 Основные переменные:
 private List<UmlElement> _umlElements = new List<UmlElement>();
+
 Список всех добавленных пользователем UML-элементов:
 private FrameworkElement _selectedElement;
+
 Текущий выделенный элемент:
 private DeleteAdorner _deleteAdorner;
 private ResizeAdorner _resizeAdorner;
+
 Объекты для отображения кнопки удаления и маркеров изменения размера:
 private Point _startPoint;
 private Point _dragStartPosition;
@@ -23,15 +26,23 @@ public MainWindow()
 }
 
 обработчик: ToolButton_Click
+
 private void ToolButton_Click(object sender, RoutedEventArgs e)
+
 Получает тип элемента через Tag кнопки.
+
 Создаёт элемент через CreateUmlElement.
+
 Подписывает события клика и двойного клика.
+
 Устанавливает позицию по умолчанию (100, 100).
+
 Добавляет элемент на холст и в список _umlElements.
 
 Метод: CreateUmlElement(string toolType)
+
 Фабричный метод для создания UML-элементов разных типов.
+
 private UmlElement CreateUmlElement(string toolType)
 
 Возвращает объект UmlElement нужного типа:
