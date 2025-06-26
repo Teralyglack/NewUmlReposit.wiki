@@ -46,7 +46,6 @@ private UmlElement CreateUmlElement(string toolType)
 Функции создания фигур
 Каждый из следующих методов создаёт соответствующую фигуру:
 ![image](https://github.com/user-attachments/assets/2ef04009-3a1e-4223-9e6f-5cf612574284)
-![image](https://github.com/user-attachments/assets/2ef04009-3a1e-4223-9e6f-5cf612574284)
 
 Обработка событий мыши
 Element_MouseLeftButtonDown(...)
@@ -84,7 +83,6 @@ private void SelectElement(FrameworkElement element)
 Добавляет четыре маркера изменения размера (по углам) с помощью Thumb.
 
 Обработчики DragDelta:
-![image](https://github.com/user-attachments/assets/43434ae7-fba0-4d08-882c-78964d6721b1)
 ![image](https://github.com/user-attachments/assets/43434ae7-fba0-4d08-882c-78964d6721b1)
 
 Редактирование текста
