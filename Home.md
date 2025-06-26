@@ -1,61 +1,114 @@
 Welcome to the NewUmlReposit wiki!
 
-файл MainWindow.xaml
-Данный код представляет собой XAML-разметку для окна приложения, которое является редактором UML (Unified Modeling Language). Он содержит элементы управления для рисования UML-диаграмм, такие как кнопки для различных фигур и область для рисования.
+Документация по MainWindow.xaml.cs
+Основные переменные:
+private List<UmlElement> _umlElements = new List<UmlElement>();
+Список всех добавленных пользователем UML-элементов:
+private FrameworkElement _selectedElement;
+Текущий выделенный элемент:
+private DeleteAdorner _deleteAdorner;
+private ResizeAdorner _resizeAdorner;
+Объекты для отображения кнопки удаления и маркеров изменения размера:
+private Point _startPoint;
+private Point _dragStartPosition;
+private bool _isDragging;
 
-Структура окна
+Конструктор MainWindow()
+public MainWindow()
+{
+    InitializeComponent();
+    DrawingCanvas.MouseLeftButtonDown += Canvas_MouseLeftButtonDown;
+    DrawingCanvas.MouseMove += Canvas_MouseMove;
+    DrawingCanvas.MouseLeftButtonUp += Canvas_MouseLeftButtonUp;
+}
 
-Window: Основной элемент, представляющий окно приложения.
-x:Class: Указывает класс, связанный с этим окном.
+обработчик: ToolButton_Click
+private void ToolButton_Click(object sender, RoutedEventArgs e)
+Получает тип элемента через Tag кнопки.
+Создаёт элемент через CreateUmlElement.
+Подписывает события клика и двойного клика.
+Устанавливает позицию по умолчанию (100, 100).
+Добавляет элемент на холст и в список _umlElements.
 
-xmlns: Определяет пространства имен для XAML.
+Метод: CreateUmlElement(string toolType)
+Фабричный метод для создания UML-элементов разных типов.
+private UmlElement CreateUmlElement(string toolType)
 
-Title, Height, Width: Устанавливают заголовок и размеры окна.
+Возвращает объект UmlElement нужного типа:
 
-KeyDown: Обработчик события нажатия клавиш.
+"Human" – актор
+"Oval" – овал (вариант использования)
+"Rectangle" – прямоугольник (класс)
+"Diamond" – ромб (решение)
+"Arrow" – стрелка (связь)
+"DiamondArrow" – ромб со стрелкой (агрегация)
 
-Сетка (Grid)
+Функции создания фигур
+Каждый из следующих методов создаёт соответствующую фигуру:
+![image](https://github.com/user-attachments/assets/2ef04009-3a1e-4223-9e6f-5cf612574284)
+![image](https://github.com/user-attachments/assets/2ef04009-3a1e-4223-9e6f-5cf612574284)
 
-Grid: Используется для размещения элементов в виде сетки.
-ColumnDefinitions: Определяет две колонки:
-Первая колонка (ширина Auto): Для панели инструментов.
+Обработка событий мыши
+Element_MouseLeftButtonDown(...)
+Обрабатывает клик по элементу:
 
-Вторая колонка (ширина *): Для области рисования.
+Выделяет его.
+Запускает перетаскивание.
+Если это двойной клик по тексту — запускает редактирование.
 
-Панель инструментов (Toolbox Panel)
+private void Element_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+StartDrag(...) / Canvas_MouseMove(...) / Canvas_MouseLeftButtonUp(...)
+Логика перетаскивания элементов по холсту.
 
-Border: Обрамляет панель инструментов.
+StartDrag – сохраняет начальную позицию курсора.
+Canvas_MouseMove – двигает элемент, если зажата левая кнопка мыши.
+Canvas_MouseLeftButtonUp – завершает перетаскивание.
 
-Grid.Column: Указывает, что панель находится в первой колонке.
-Background, BorderBrush, BorderThickness: Устанавливают фон и границы.
-StackPanel: Упорядочивает элементы вертикально.
+Выделение элемента
+SelectElement(FrameworkElement element)
+Выделяет элемент синей тенью и показывает маркеры удаления и изменения размера.
+private void SelectElement(FrameworkElement element)
+Убирает выделение с предыдущего элемента.
+Добавляет эффект тени.
+Добавляет аддоны (удаление и изменение размера).
 
-TextBlock: Заголовок "UML Tools".
-Кнопки для фигур: Каждая кнопка представляет собой инструмент для рисования UML-элементов:
+Удаление элемента
+Класс: DeleteAdorner
+Отображает кнопку удаления "✕" в углу выделенного элемента.
 
-HumanButton: Кнопка для рисования человечка (актер).
+При нажатии удаляет элемент из родительского контейнера.
+Использует AdornerLayer для отрисовки поверх элемента.
 
-OvalButton: Кнопка для рисования овала (использование).
+Изменение размера
+Класс: ResizeAdorner
+Добавляет четыре маркера изменения размера (по углам) с помощью Thumb.
 
-RectangleButton: Кнопка для рисования прямоугольника (класс).
+Обработчики DragDelta:
+![image](https://github.com/user-attachments/assets/43434ae7-fba0-4d08-882c-78964d6721b1)
+![image](https://github.com/user-attachments/assets/43434ae7-fba0-4d08-882c-78964d6721b1)
 
-DiamondButton: Кнопка для рисования ромба (решение).
+Редактирование текста
+StartTextEditing(UmlElement umlElement)
+Заменяет TextBlock на TextBox для редактирования текста.
+private void StartTextEditing(UmlElement umlElement)
+Создаёт поле ввода.
+Переносит стили из оригинального TextBlock.
+Подписывает обработчики Enter и LostFocus.
+EndTextEditing(UmlElement umlElement, TextBox textBox)
+Завершает редактирование:
 
-ArrowButton: Кнопка для рисования стрелки (ассоциация).
+Сохраняет новое значение.
+Возвращает TextBlock обратно.
 
-DiamondArrowButton: Кнопка для рисования стрелки с ромбовидным концом (агрегация).
+Удаление через клавишу Delete
+OnKeyDown(KeyEventArgs e)
+Если нажата клавиша Delete и есть выделенный элемент — удаляет его.
+protected override void OnKeyDown(KeyEventArgs e)
+Удаляет из DrawingCanvas.Children.
+Убирает из списка _umlElements.
+Снимает выделение.
 
-DeleteButton: Кнопка для удаления выбранных элементов.
 
-Область рисования (Drawing Canvas)
 
-Canvas: Область, где будут рисоваться UML-элементы.
-MouseLeftButtonDown, MouseMove, MouseLeftButtonUp, MouseRightButtonDown: Обработчики событий для взаимодействия с мышью.
 
-Ресурсы окна (Window.Resources)
-
-Style: Определяет стиль для кнопки удаления.
-x:Key: Уникальный ключ для стиля.
-
-Setter: Устанавливает различные свойства кнопки, такие как Content, Width, Height, Background, Foreground, FontWeight, Padding, HorizontalAlignment, VerticalAlignment, Margin.
 
